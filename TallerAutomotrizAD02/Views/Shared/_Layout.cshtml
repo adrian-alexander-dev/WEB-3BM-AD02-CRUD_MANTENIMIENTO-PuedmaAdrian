@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Solanda Car Service</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <img src="~/img/imagen1.png" alt="LOGO">
+            <h1>Solanda Car Service</h1>
+        </a>
+
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Inicio</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="acerca">Acerca de</a>
+            <a asp-controller="Home" asp-action="Servicios">Servicios</a>
+            <a asp-controller="Mantenimientos" asp-action="Create">Solicitar Servicio</a>
+            <a asp-controller="Mantenimientos" asp-action="MisMantenimientos" id="enlace-mis">Mis Mantenimientos</a>
+            <a asp-controller="Mantenimientos" asp-action="Index" id="enlace-admin">Administracion</a>
+            <a asp-controller="Home" asp-action="Login" class="boton-login">Iniciar Sesion</a>
+        </nav>
+    </header>
+
+    @RenderBody()
+
+    <footer>
+        <div class="footer-col">
+            <h4>Solanda Car Service</h4>
+            <p>Cuidamos tu vehiculo como si fuera nuestro.</p>
+        </div>
+
+        <div class="footer-col contacto">
+            <h4>Contacto</h4>
+            <p><b>Direccion:</b> Av. Solanda</p>
+            <p><b>Telefono:</b> 099999999</p>
+            <p><b>Horario:</b> Lunes a Viernes 08:00 - 17:00</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Siguenos</h4>
+            <div class="redes">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                    <img src="~/img/instagram.webp" alt="instagram">
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+                    <img src="~/img/facebook.webp" alt="facebook">
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener">
+                    <img src="~/img/youtube.webp" alt="youtube">
+                </a>
+            </div>
+        </div>
+
+        <div class="copy">
+            &copy; 2026 Solanda Car Service. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/javascript.js" asp-append-version="true"></script>
+
+    @* Mensajes de éxito/error enviados por el controlador con TempData *@
+    @if (TempData["Exito"] is string exito)
+    {
+        <script>mostrarMensaje("Listo", @Json.Serialize(exito), "success");</script>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <script>mostrarMensaje("Error", @Json.Serialize(error), "error");</script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

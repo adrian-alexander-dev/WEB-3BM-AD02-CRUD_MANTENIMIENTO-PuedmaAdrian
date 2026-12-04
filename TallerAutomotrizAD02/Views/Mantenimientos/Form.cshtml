@@ -1,0 +1,164 @@
+@model Mantenimiento
+@{
+    var esNuevo = Model.Id == 0;
+    ViewData["Title"] = esNuevo ? "Solicitud de Mantenimiento" : "Editar " + Model.Codigo;
+    var vehiculos = (List<Vehiculo>)ViewBag.Vehiculos;
+}
+
+<div class="solicitud container">
+<main>
+  <h1>@(esNuevo ? "Solicitud de Mantenimiento" : "Editar Mantenimiento " + Model.Codigo)</h1>
+  <p>Complete los datos del cliente y del vehículo para programar su turno.</p>
+
+  <form id="formulario-cita" asp-action="@(esNuevo ? "Create" : "Edit")" asp-route-id="@(esNuevo ? null : Model.Id)" method="post" data-nuevo="@(esNuevo ? "true" : "false")">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <h2>Datos del Cliente</h2>
+
+    <div class="fila tres">
+      <div>
+        <label asp-for="ClienteNombre">Nombre Completo </label>
+        <input asp-for="ClienteNombre" class="form-control" placeholder="Ej. Juan Pérez">
+        <span asp-validation-for="ClienteNombre" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label asp-for="ClienteCorreo">Correo Electrónico </label>
+        <input asp-for="ClienteCorreo" class="form-control" type="email" placeholder="juan@correo.com">
+        <span asp-validation-for="ClienteCorreo" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label asp-for="ClienteTelefono">Teléfono</label>
+        <input asp-for="ClienteTelefono" class="form-control" type="text" placeholder="0991234567" minlength="10" maxlength="10">
+        <span asp-validation-for="ClienteTelefono" class="text-danger small"></span>
+      </div>
+    </div>
+
+
+    <h2>Datos del Automóvil</h2>
+
+    <div class="fila cuatro">
+      <div>
+        <label asp-for="IdVehiculo">Placa</label>
+        <select asp-for="IdVehiculo" class="form-select">
+          <option value="">Seleccione una placa</option>
+          @foreach (var v in vehiculos)
+          {
+              <option value="@v.Id" data-marca="@v.Marca" data-modelo="@v.Modelo" data-anio="@v.Anio">@v.Placa</option>
+          }
+        </select>
+        <span asp-validation-for="IdVehiculo" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label for="marca">Marca </label>
+        <input class="form-control" type="text" id="marca" placeholder="Ej.Nissan " readonly>
+      </div>
+
+      <div>
+        <label for="modelo">Modelo </label>
+        <input class="form-control" type="text" id="modelo" placeholder="Ej. Crossovers " readonly>
+      </div>
+
+      <div>
+        <label for="anio">Año </label>
+        <input class="form-control" type="number" id="anio" placeholder="Ej. 2006" readonly>
+      </div>
+
+      <div>
+        <label asp-for="Kilometraje">Kilometraje</label>
+        <input asp-for="Kilometraje" class="form-control" type="number" min="0" placeholder="Ej. 15000">
+        <span asp-validation-for="Kilometraje" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label asp-for="IdTipoMantenimiento">Servicio Requerido </label>
+        <select asp-for="IdTipoMantenimiento" asp-items="ViewBag.Tipos" class="form-select">
+          <option value="">Seleccione un servicio</option>
+        </select>
+        <span asp-validation-for="IdTipoMantenimiento" class="text-danger small"></span>
+      </div>
+    </div>
+
+
+    <h2>Turno y Observaciones</h2>
+
+    <div class="fila dos">
+      <div>
+        <label asp-for="Fecha">Fecha Deseada </label>
+        <input asp-for="Fecha" class="form-control" type="date">
+        <span asp-validation-for="Fecha" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label asp-for="Hora">Hora (08:00 a 17:00) </label>
+        <input asp-for="Hora" class="form-control" type="time" min="08:00" max="17:00" asp-format="{0:hh\:mm}">
+        <span asp-validation-for="Hora" class="text-danger small"></span>
+      </div>
+    </div>
+
+    <div class="fila dos">
+      <div>
+        <label>Tipo de Atención </label>
+        @foreach (var a in Mantenimiento.Atenciones)
+        {
+            var idAtencion = "atencion-" + a.ToLower();
+            <div class="form-check">
+              <input class="form-check-input" type="radio" asp-for="Atencion" id="@idAtencion" value="@a">
+              <label class="form-check-label" for="@idAtencion">@a</label>
+            </div>
+        }
+        <span asp-validation-for="Atencion" class="text-danger small"></span>
+      </div>
+
+      <div>
+        <label>Servicios Adicionales</label>
+        @for (var i = 0; i < Mantenimiento.Adicionales.Length; i++)
+        {
+            var extra = Mantenimiento.Adicionales[i];
+            var idExtra = "extra-" + i;
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="ServiciosAdicionales" id="@idExtra" value="@extra" checked="@Model.ServiciosAdicionales.Contains(extra)">
+              <label class="form-check-label" for="@idExtra">@extra</label>
+            </div>
+        }
+        <span asp-validation-for="ServiciosAdicionales" class="text-danger small"></span>
+      </div>
+    </div>
+
+    @if (!esNuevo)
+    {
+        <label>Estado</label>
+        @foreach (var e in Mantenimiento.Estados)
+        {
+            var idEstado = "estado-" + e.Replace(" ", "").ToLower();
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" asp-for="Estado" id="@idEstado" value="@e">
+              <label class="form-check-label" for="@idEstado">@e</label>
+            </div>
+        }
+        <span asp-validation-for="Estado" class="text-danger small d-block"></span>
+    }
+
+    <label asp-for="Observaciones">Observaciones o Síntomas</label>
+    <textarea asp-for="Observaciones" class="form-control" rows="4"
+              placeholder="Detalle ruidos o fallas observadas..."></textarea>
+    <span asp-validation-for="Observaciones" class="text-danger small"></span>
+
+
+    <div class="botones">
+      @if (!esNuevo)
+      {
+          <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+      }
+      <button type="submit" class="btn btn-danger btn-enviar">@(esNuevo ? "Registrar Cita" : "Guardar")</button>
+    </div>
+
+  </form>
+</main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

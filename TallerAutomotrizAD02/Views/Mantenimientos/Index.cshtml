@@ -1,0 +1,78 @@
+@model List<Mantenimiento>
+@{
+    ViewData["Title"] = "Administracion";
+    // mismos colores que colorEstado del AD01
+    var colorEstado = new Dictionary<string, string>
+    {
+        ["Pendiente"] = "secondary", ["En revisión"] = "info", ["En proceso"] = "warning",
+        ["Finalizado"] = "success", ["Cancelado"] = "danger"
+    };
+}
+
+<main class="container">
+
+<div class="panel" id="panel-admin" style="display:none">
+    <h1>Panel de Administración</h1>
+    <h2>Buscar</h2>
+
+    <input class="form-control" type="text" id="buscador" placeholder="Buscar por placa o cliente...">
+
+    <div class="tabla-scroll">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Placa</th>
+                    <th>Servicio</th>
+                    <th>Fecha/Hora</th>
+                    <th>Kilometraje</th>
+                    <th>Estado</th>
+                    <th>Observaciones</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-solicitudes">
+                @foreach (var s in Model)
+                {
+                    <tr data-buscar="@($"{s.Placa} {s.ClienteNombre}".ToLower())">
+                        <td><b>@s.Codigo</b></td>
+                        <td>@s.ClienteNombre</td>
+                        <td>@s.Placa</td>
+                        <td>@s.TipoNombre</td>
+                        <td>@s.Fecha?.ToString("yyyy-MM-dd") @s.Hora?.ToString(@"hh\:mm")</td>
+                        <td>@s.Kilometraje</td>
+                        <td><span class="badge text-bg-@colorEstado.GetValueOrDefault(s.Estado, "secondary")">@s.Estado</span></td>
+                        <td>@s.Observaciones</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-primary">Editar</a>
+                            <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" data-confirm="¿Eliminar @s.Codigo?">
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Control de Usuarios</h2>
+    <p>Gestión de acceso de los usuarios en el sistema:</p>
+
+    <div class="tabla-scroll">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Usuario</th>
+                    <th>Correo Electrónico</th>
+                    <th>Rol</th>
+                    <th>Estado de Cuenta</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-usuarios"></tbody>
+        </table>
+    </div>
+</div>
+
+</main>

@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Mis Mantenimientos";
+}
+
+<main class="container">
+
+<div class="panel">
+    <h1>Mi Perfil</h1>
+
+    <div class="card perfil mb-4">
+        <div class="card-body">
+            <p><b>Nombre:</b> <span id="perfil-nombre"></span></p>
+            <p><b>Correo:</b> <span id="perfil-correo"></span></p>
+            <p><b>Rol:</b> <span id="perfil-rol"></span></p>
+            <p><b>Total de mantenimientos:</b> <span id="perfil-total"></span></p>
+        </div>
+    </div>
+
+    <h2>Mis Mantenimientos</h2>
+
+    <div class="tabla-scroll">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Vehículo</th>
+                    <th>Servicio</th>
+                    <th>Fecha/Hora</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-mis-solicitudes"></tbody>
+        </table>
+    </div>
+
+    <a asp-action="Create" class="btn btn-warning">Nueva solicitud</a>
+</div>
+
+</main>

@@ -1,0 +1,24 @@
+@{
+    var tarjetas = new[]
+    {
+        ("servicio1.jpg", "Mantenimiento Preventivo", "Revisamos llantas, suspension, filtros y niveles para que tu vehiculo no falle en el camino."),
+        ("servicio2.jpg", "Frenos", "Cambio de pastillas, revision de discos y liquido de frenos para que manejes seguro."),
+        ("servicio3.jpg", "Cambio de Aceite", "Cambiamos el aceite y el filtro con la medida recomendada para el motor de tu auto."),
+        ("servicio4.webp", "Revisión General", "Hacemos un diagnostico completo del motor, la bateria y la parte electrica de tu vehiculo.")
+    };
+}
+<section class="tarjetas" id="tarjetas">
+    @foreach (var (img, titulo, texto) in tarjetas)
+    {
+        <article class="tarjeta">
+            <img src="~/img/@img" alt="@titulo">
+            <div>
+                <h3>@titulo</h3>
+                <p>@texto</p>
+            </div>
+            <div class="boton-tarjeta">
+                <a asp-controller="Mantenimientos" asp-action="Create" asp-route-servicio="@titulo" class="btn btn-warning boton">Solicitar</a>
+            </div>
+        </article>
+    }
+</section>
